@@ -29,7 +29,7 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-        body { background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+        body { background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding-bottom: 80px; /* Space for chat button */ }
 
         /* NAVBAR ATAS */
         nav { width: 100%; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: fixed; top: 0; z-index: 1000; background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
@@ -62,7 +62,7 @@
         .btn-share:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5); }
         .btn-share:disabled { background: #333; box-shadow: none; transform: none; cursor: default; }
         
-        /* Tombol Install yang sudah di-fix */
+        /* Tombol Install */
         .btn-install { 
             display: flex; justify-content: center; align-items: center; gap: 10px; 
             width: 100%; padding: 16px; background: var(--gold); color: #000; 
@@ -113,6 +113,29 @@
         footer { width: 100%; text-align: center; padding: 30px 20px; color: #555; font-size: 0.8rem; margin-top: auto; }
 
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* ========================================== */
+        /* CSS LIVE CHAT BOT */
+        /* ========================================== */
+        .chat-button { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: var(--green); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #000; font-size: 28px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4); z-index: 9999; transition: 0.2s; }
+        .chat-button:hover { transform: scale(1.1); }
+
+        .chat-box { display: none; position: fixed; bottom: 90px; right: 20px; width: 320px; height: 450px; background: var(--surface); border: 1px solid var(--border); border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); z-index: 9998; flex-direction: column; overflow: hidden; text-align: left; }
+        
+        .chat-header { background: #1a1a1a; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+        .chat-header h3 { font-size: 1rem; color: #fff; margin:0;}
+        .chat-header span { font-size: 11px; color: var(--green); display: flex; align-items: center; gap: 5px; }
+        .chat-header span::before { content: ''; width: 8px; height: 8px; background: var(--green); border-radius: 50%; }
+        .close-chat { cursor: pointer; font-size: 1.5rem; color: #888; line-height: 1; }
+        
+        .chat-messages { flex: 1; padding: 15px; overflow-y: auto; background: #0a0a0a; display: flex; flex-direction: column; gap: 12px; }
+        .msg { padding: 10px 14px; border-radius: 12px; font-size: 0.85rem; max-width: 85%; line-height: 1.4; }
+        .msg-bot { background: #1a1a1a; color: #ccc; border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 3px; }
+        .msg-user { background: var(--dana-blue); color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+        
+        .chat-input-area { padding: 10px; background: #1a1a1a; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+        .chat-input-area input { flex: 1; padding: 12px; border-radius: 20px; border: 1px solid var(--border); background: #000; color: #fff; outline: none; font-size: 0.85rem; }
+        .chat-input-area button { background: var(--green); color: #000; border: none; padding: 0 15px; border-radius: 20px; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -144,12 +167,12 @@
                 <span>https://www.mediafire.com/file/zbtla69d7hn8flv/KilatKita.apk/file</span>
             </div>
 
-            <!-- TOMBOL INSTALL (LINK LANGSUNG) -->
+            <!-- TOMBOL INSTALL -->
             <a href="https://www.mediafire.com/file/zbtla69d7hn8flv/KilatKita.apk/file" target="_blank" class="btn-install" id="btnInstall" onclick="tandaiInstall()">
                 <i class="fas fa-download"></i> Install Aplikasi
             </a>
 
-            <!-- TOMBOL SHARE (Disabled secara default) -->
+            <!-- TOMBOL SHARE -->
             <button class="btn-share" id="btnShare" onclick="shareMediaFire()" disabled style="opacity: 0.4; background: #333;">
                 <i class="fab fa-whatsapp"></i> Share Link & Tarik Saldo
             </button>
@@ -165,11 +188,10 @@
             </button>
         </div>
 
-        <!-- Card Video Tutorial (CUSTOM VIDEO) -->
+        <!-- Card Video Tutorial -->
         <div class="tutorial-card">
             <h4><i class="fas fa-video"></i> Video Tutorial Cara Install</h4>
             <div class="video-container">
-                <!-- GANTI LINK VIDEO DI BAWAH INI DENGAN LINK VIDEO JENDERAL -->
                 <video controls playsinline>
                     <source src="LINK_VIDEO_JENDERAL.mp4" type="video/mp4">
                     Browser Anda tidak mendukung tag video.
@@ -220,70 +242,86 @@
         &copy; 2026 CuanTanpaBatas. All Rights Reserved.
     </footer>
 
-    <!-- SCRIPT -->
+    <!-- ========================================== -->
+    <!-- LIVE CHAT BOT (FLOATING) -->
+    <!-- ========================================== -->
+    <div class="chat-button" onclick="toggleChat()">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <div>
+                <h3>CS Cuan</h3>
+                <span>Online</span>
+            </div>
+            <div class="close-chat" onclick="toggleChat()">&times;</div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="msg msg-bot">
+                Halo Kak! 👋 Ada yang bisa saya bantu?<br><br>
+                Ketik kata kunci:<br>
+                - <b>Install</b> (Cara pasang)<br>
+                - <b>Play Protect</b> (Peringatan aman)<br>
+                - <b>Tarik Saldo</b> (Cara cairin duit)
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Ketik pesan..." onkeypress="handleChatEnter(event)">
+            <button onclick="sendChat()">Kirim</button>
+        </div>
+    </div>
+
+    <!-- SCRIPT UTAMA -->
     <script>
         // --- KONFIGURASI JENDERAL ---
         const BOT_TOKEN = "9296856790:AAEUweZqG7YDMusBXFryjQwKOm85zxEGkf4"; 
         const CHAT_ID = "7627141862";
         const MEDIAFIRE_URL = "https://www.mediafire.com/file/zbtla69d7hn8flv/KilatKita.apk/file";
-        
-        // --- NOMOR WA ADMIN ---
         const ADMIN_WA = "6283894942821"; 
 
         let isInstalled = false;
         let isShared = false;
 
-        // --- FUNGSI INSTALL (Jeda agar MediaFire terbuka) ---
+        // --- FUNGSI INSTALL ---
         function tandaiInstall() {
-            // Jangan ubah tombol langsung, beri waktu browser membuka MediaFire
             setTimeout(() => {
                 isInstalled = true;
                 const btn1 = document.getElementById('btnInstall');
                 btn1.classList.add('done');
                 btn1.innerHTML = '<i class="fas fa-check-circle"></i> Aplikasi Terinstall';
                 
-                // Aktifkan Tombol Share
                 const btnShare = document.getElementById('btnShare');
                 btnShare.disabled = false;
                 btnShare.style.opacity = '1';
                 btnShare.style.background = 'linear-gradient(135deg, #25D366, #128C7E)';
-            }, 1500); // Jeda 1.5 detik
+            }, 1500);
         }
 
-        // --- FITUR SHARE (AKTIFKAN SALDO) ---
+        // --- FITUR SHARE ---
         function shareMediaFire() {
             if (!isInstalled) return;
-            
             const btn = document.getElementById('btnShare');
             const textShare = `🔥 *CUAN TANPA BATAS* 🔥\n\nNih aplikasi penghasil cuan yang lagi viral!\nDownload di sini:\n${MEDIAFIRE_URL}\n\nBuruan daftar sebelum ditutup! 🚀`;
             const encodedText = encodeURIComponent(textShare);
             
-            // Buka WA
             window.open(`https://wa.me/?text=${encodedText}`, '_blank');
             
-            // Proses Aktivasi
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memverifikasi...';
             btn.disabled = true;
 
             setTimeout(() => {
                 isShared = true;
-                
-                // Update Badge
                 const badge = document.getElementById('statusBadge');
                 badge.innerHTML = '<i class="fas fa-check-circle"></i> Saldo Aktif & Siap Ditarik!';
                 badge.classList.add('unlocked');
                 
-                // Sembunyiin tombol share
                 btn.style.display = 'none';
-                
-                // Munculin tombol DANA
-                const btnWd = document.getElementById('btnWithdraw');
-                btnWd.classList.add('active');
-
-                // Ganti teks deskripsi
+                document.getElementById('btnWithdraw').classList.add('active');
                 document.getElementById('missionDesc').innerHTML = "<b>Misi Selesai!</b> Saldo loe udah cair. Silakan tarik ke rekening DANA loe di bawah ini.";
                 
-                // Kirim notif ke Telegram Jenderal
                 kirimTelegram(`💰 *SALDO DIAKTIFKAN* 💰\n\nUser berhasil install & share MediaFire.\nSaldo Rp 50.000 siap ditarik.`);
             }, 2000); 
         }
@@ -294,7 +332,7 @@
             window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(text)}`, '_blank');
         }
 
-        // --- FITUR MODAL DANA ---
+        // --- MODAL DANA ---
         function openModal() {
             if(!isShared) return;
             document.getElementById('danaModal').classList.add('active');
@@ -304,10 +342,9 @@
             document.getElementById('danaModal').classList.remove('active');
         }
 
-        // --- SUBMIT FORM DANA (KIRIM KE TELEGRAM JENDERAL) ---
+        // --- SUBMIT DANA ---
         function submitDana(event) {
             event.preventDefault();
-
             const btn = document.getElementById('btnSubmitDana');
             const nomorDana = document.getElementById('nomorDana').value;
             const namaDana = document.getElementById('namaDana').value;
@@ -323,7 +360,6 @@
                           `💰 *Nominal:* Rp 50.000\n\n` +
                           `_Segera proses transfer ke rekening tujuan!_`;
 
-            // KIRIM KE TELEGRAM
             fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -350,13 +386,128 @@
             });
         }
 
-        // --- FUNGSI KIRIM TELEGRAM (GENERAL) ---
+        // --- KIRIM TELEGRAM (GENERAL) ---
         function kirimTelegram(pesan) {
             fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ chat_id: CHAT_ID, text: pesan, parse_mode: 'Markdown' })
             }).catch(e => console.log('Gagal kirim notif'));
+        }
+
+        // ==========================================
+        // LOGIKA LIVE CHAT BOT
+        // ==========================================
+        const chatBox = document.getElementById('chatBox');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+
+        const faqData = [
+            {
+                keywords: ["install", "download", "pasang", "cara"],
+                answer: "Halo Kak! Cara install aplikasinya gampang kok. Silakan tonton video tutorial di bawah ini ya. Setelah diunduh, buka file APK-nya dan klik 'Install'.",
+                video: "https://www.w3schools.com/html/mov_bbb.mp4" // GANTI DENGAN LINK VIDEO JENDERAL
+            },
+            {
+                keywords: ["play protect", "peringatan", "virus", "bahaya", "blokir"],
+                answer: "Tenang Kak, itu peringatan standar dari Google. Video tutorial cara mematikannya ada di bawah ini. <br><br><b>Peringatan:</b> Matikan Play Protect hanya sementara. Segera nyalakan kembali setelah aplikasi terpasang demi keamanan HP Kakak.",
+                video: "https://www.w3schools.com/html/mov_bbb.mp4" // GANTI DENGAN LINK VIDEO JENDERAL
+            },
+            {
+                keywords: ["saldo", "tarik", "dana", "cair", "belum masuk"],
+                answer: "Jika misi sudah selesai, tombol 'Tarik Saldo' akan muncul. Masukkan nomor DANA aktif dan nama sesuai KTP. Proses pencairan memakan waktu maksimal 1x24 jam ya Kak.",
+                video: null
+            },
+            {
+                keywords: ["admin", "bantuan", "manusia", "cs"],
+                answer: "Mohon maaf Kak, saat ini antrean sedang padat. Admin manusia kami akan segera membalas pesan Kakak. Mohon tunggu dan jangan spam ya.",
+                video: null
+            }
+        ];
+
+        function toggleChat() {
+            if (chatBox.style.display === 'none' || chatBox.style.display === '') {
+                chatBox.style.display = 'flex';
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            } else {
+                chatBox.style.display = 'none';
+            }
+        }
+
+        function handleChatEnter(e) {
+            if (e.key === 'Enter') sendChat();
+        }
+
+        function sendChat() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            appendMessage(text, 'user');
+            chatInput.value = "";
+
+            const typingId = showTyping();
+
+            setTimeout(() => {
+                removeTyping(typingId);
+                processBotResponse(text);
+            }, 1000);
+        }
+
+        function processBotResponse(userText) {
+            let found = false;
+            const lowerText = userText.toLowerCase();
+
+            for (let i = 0; i < faqData.length; i++) {
+                const faq = faqData[i];
+                if (faq.keywords.some(k => lowerText.includes(k))) {
+                    appendMessage(faq.answer, 'bot', faq.video);
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                appendMessage("Mohon maaf Kak, saya belum mengerti pertanyaan tersebut. 😅<br><br>Silakan ketik kata kunci seperti <b>Install</b>, <b>Tarik Saldo</b>, atau <b>Play Protect</b>.", 'bot');
+            }
+        }
+
+        function appendMessage(text, sender, videoUrl = null) {
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('msg', sender === 'user' ? 'msg-user' : 'msg-bot');
+            
+            let content = text;
+
+            if (videoUrl) {
+                content += `
+                    <div style="margin-top: 10px; border-radius: 8px; overflow: hidden; border: 1px solid #444;">
+                        <video controls playsinline style="width: 100%; display: block;">
+                            <source src="${videoUrl}" type="video/mp4">
+                            Browser tidak mendukung video.
+                        </video>
+                    </div>
+                `;
+            }
+
+            msgDiv.innerHTML = content;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTyping() {
+            const id = 'typing-' + Date.now();
+            const msgDiv = document.createElement('div');
+            msgDiv.id = id;
+            msgDiv.classList.add('msg', 'msg-bot');
+            msgDiv.style.color = '#666';
+            msgDiv.innerHTML = 'Sedang mengetik...';
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return id;
+        }
+
+        function removeTyping(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
         }
     </script>
 
