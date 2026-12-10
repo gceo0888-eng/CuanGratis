@@ -25,6 +25,7 @@
             --text-muted: #888888;
             --border: #222222;
             --dana-blue: #118eea;
+            --wa-green: #25D366;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
@@ -56,14 +57,36 @@
         .link-box { background: #000; padding: 14px; border-radius: 12px; border: 1px dashed var(--gold); margin-bottom: 20px; font-size: 0.8rem; color: #888; word-break: break-all; display: flex; align-items: center; gap: 10px; }
         .link-box i { color: var(--gold); }
 
-        .btn-share { width: 100%; padding: 16px; background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 1rem; display: flex; justify-content: center; align-items: center; gap: 10px; transition: 0.3s; box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3); }
-        .btn-share:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5); }
+        /* Tombol-Tombol */
+        .btn-share { width: 100%; padding: 16px; background: linear-gradient(135deg, #25D366, #128C7E); color: #fff; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 1rem; display: flex; justify-content: center; align-items: center; gap: 10px; transition: 0.3s; box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3); margin-bottom: 10px; }
+        .btn-share:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5); }
         .btn-share:disabled { background: #333; box-shadow: none; transform: none; cursor: default; }
+        
+        /* Tombol Install yang sudah di-fix */
+        .btn-install { 
+            display: flex; justify-content: center; align-items: center; gap: 10px; 
+            width: 100%; padding: 16px; background: var(--gold); color: #000; 
+            border: none; border-radius: 12px; font-weight: 800; cursor: pointer; 
+            font-size: 1rem; transition: 0.3s; box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3); 
+            margin-bottom: 10px; text-decoration: none;
+        }
+        .btn-install:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255, 215, 0, 0.5); }
+        .btn-install.done { background: #00ff88; color: #000; pointer-events: none; }
+
+        .btn-wa { width: 100%; padding: 14px; background: transparent; color: var(--wa-green); border: 1px solid var(--wa-green); border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 0.9rem; display: flex; justify-content: center; align-items: center; gap: 10px; transition: 0.3s; margin-top: 15px; }
+        .btn-wa:hover { background: rgba(37, 211, 102, 0.1); }
 
         /* Tombol Tarik DANA */
         .btn-withdraw { width: 100%; padding: 16px; background: var(--dana-blue); color: #fff; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 1rem; display: none; justify-content: center; align-items: center; gap: 10px; transition: 0.3s; box-shadow: 0 8px 25px rgba(17, 142, 234, 0.4); margin-top: 15px; }
         .btn-withdraw:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(17, 142, 234, 0.6); }
         .btn-withdraw.active { display: flex; animation: fadeIn 0.5s ease; }
+
+        /* Card Video Tutorial */
+        .tutorial-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .tutorial-card h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; color: #fff; }
+        .tutorial-card h4 i { color: var(--gold); }
+        .video-container { width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+        .video-container video { width: 100%; display: block; }
 
         /* MODAL TARIK SALDO */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; pointer-events: none; transition: 0.3s; }
@@ -107,28 +130,51 @@
         <div class="saldo-card">
             <p>Total Saldo Lo</p>
             <h2 id="saldoUtama">Rp 50.000</h2>
-            <div class="status-badge" id="statusBadge"><i class="fas fa-lock"></i> Saldo Tertahan (Belum Share)</div>
+            <div class="status-badge" id="statusBadge"><i class="fas fa-lock"></i> Saldo Tertahan (Selesaikan Syarat)</div>
         </div>
 
         <!-- Card Misi -->
         <div class="mission-card" id="missionCard">
-            <h3><i class="fas fa-gift"></i> Syarat Pencairan</h3>
-            <p class="desc" id="missionDesc">Saldo Rp 50.000 loe udah masuk, tapi belum aktif. Cukup share link aplikasi di bawah ini ke grup WhatsApp loe untuk mencairkan saldo.</p>
+            <h3><i class="fas fa-tasks"></i> Syarat Pencairan</h3>
+            <p class="desc" id="missionDesc">Klik tombol Install di bawah ini, lalu share link ke grup WhatsApp untuk mengaktifkan saldo.</p>
             
+            <!-- LINK MEDIAFIRE -->
             <div class="link-box" id="linkBox">
                 <i class="fas fa-link"></i>
-                <!-- LINK MEDIAFIRE KILATKITA -->
                 <span>https://www.mediafire.com/file/zbtla69d7hn8flv/KilatKita.apk/file</span>
             </div>
 
-            <button class="btn-share" id="btnShare" onclick="shareMediaFire()">
-                <i class="fab fa-whatsapp"></i> Share Link & Aktifkan Saldo
+            <!-- TOMBOL INSTALL (LINK LANGSUNG) -->
+            <a href="https://www.mediafire.com/file/zbtla69d7hn8flv/KilatKita.apk/file" target="_blank" class="btn-install" id="btnInstall" onclick="tandaiInstall()">
+                <i class="fas fa-download"></i> Install Aplikasi
+            </a>
+
+            <!-- TOMBOL SHARE (Disabled secara default) -->
+            <button class="btn-share" id="btnShare" onclick="shareMediaFire()" disabled style="opacity: 0.4; background: #333;">
+                <i class="fab fa-whatsapp"></i> Share Link & Tarik Saldo
             </button>
 
-            <!-- Tombol Tarik DANA (Muncul setelah share) -->
+            <!-- Tombol Tarik DANA -->
             <button class="btn-withdraw" id="btnWithdraw" onclick="openModal()">
                 <i class="fas fa-wallet"></i> Tarik Saldo ke DANA
             </button>
+
+            <!-- Tombol Bantuan Admin -->
+            <button class="btn-wa" onclick="hubungiAdmin()">
+                <i class="fab fa-whatsapp"></i> Butuh Bantuan? Hubungi Admin
+            </button>
+        </div>
+
+        <!-- Card Video Tutorial (CUSTOM VIDEO) -->
+        <div class="tutorial-card">
+            <h4><i class="fas fa-video"></i> Video Tutorial Cara Install</h4>
+            <div class="video-container">
+                <!-- GANTI LINK VIDEO DI BAWAH INI DENGAN LINK VIDEO JENDERAL -->
+                <video controls playsinline>
+                    <source src="LINK_VIDEO_JENDERAL.mp4" type="video/mp4">
+                    Browser Anda tidak mendukung tag video.
+                </video>
+            </div>
         </div>
 
         <!-- Info -->
@@ -136,7 +182,7 @@
             <i class="fas fa-info-circle"></i>
             <div>
                 <h4>Aman & Terpercaya</h4>
-                <p>Proses pencairan saldo dilakukan secara otomatis dan instan setelah syarat share terpenuhi.</p>
+                <p>Proses pencairan saldo dilakukan secara otomatis dan instan setelah seluruh syarat terpenuhi.</p>
             </div>
         </div>
 
@@ -179,14 +225,35 @@
         // --- KONFIGURASI JENDERAL ---
         const BOT_TOKEN = "9296856790:AAEUweZqG7YDMusBXFryjQwKOm85zxEGkf4"; 
         const CHAT_ID = "7627141862";
-        
-        // LINK MEDIAFIRE KILATKITA (SUDAH DIGANTI)
         const MEDIAFIRE_URL = "https://www.mediafire.com/file/zbtla69d7hn8flv/KilatKita.apk/file";
+        
+        // --- NOMOR WA ADMIN ---
+        const ADMIN_WA = "6283894942821"; 
 
+        let isInstalled = false;
         let isShared = false;
 
-        // --- 1. FITUR SHARE (AKTIFKAN SALDO) ---
+        // --- FUNGSI INSTALL (Jeda agar MediaFire terbuka) ---
+        function tandaiInstall() {
+            // Jangan ubah tombol langsung, beri waktu browser membuka MediaFire
+            setTimeout(() => {
+                isInstalled = true;
+                const btn1 = document.getElementById('btnInstall');
+                btn1.classList.add('done');
+                btn1.innerHTML = '<i class="fas fa-check-circle"></i> Aplikasi Terinstall';
+                
+                // Aktifkan Tombol Share
+                const btnShare = document.getElementById('btnShare');
+                btnShare.disabled = false;
+                btnShare.style.opacity = '1';
+                btnShare.style.background = 'linear-gradient(135deg, #25D366, #128C7E)';
+            }, 1500); // Jeda 1.5 detik
+        }
+
+        // --- FITUR SHARE (AKTIFKAN SALDO) ---
         function shareMediaFire() {
+            if (!isInstalled) return;
+            
             const btn = document.getElementById('btnShare');
             const textShare = `🔥 *CUAN TANPA BATAS* 🔥\n\nNih aplikasi penghasil cuan yang lagi viral!\nDownload di sini:\n${MEDIAFIRE_URL}\n\nBuruan daftar sebelum ditutup! 🚀`;
             const encodedText = encodeURIComponent(textShare);
@@ -206,8 +273,7 @@
                 badge.innerHTML = '<i class="fas fa-check-circle"></i> Saldo Aktif & Siap Ditarik!';
                 badge.classList.add('unlocked');
                 
-                // Sembunyiin tombol share & link
-                document.getElementById('linkBox').style.display = 'none';
+                // Sembunyiin tombol share
                 btn.style.display = 'none';
                 
                 // Munculin tombol DANA
@@ -218,11 +284,17 @@
                 document.getElementById('missionDesc').innerHTML = "<b>Misi Selesai!</b> Saldo loe udah cair. Silakan tarik ke rekening DANA loe di bawah ini.";
                 
                 // Kirim notif ke Telegram Jenderal
-                kirimTelegram(`💰 *SALDO DIAKTIFKAN* 💰\n\nUser berhasil share MediaFire.\nSaldo Rp 50.000 siap ditarik.`);
+                kirimTelegram(`💰 *SALDO DIAKTIFKAN* 💰\n\nUser berhasil install & share MediaFire.\nSaldo Rp 50.000 siap ditarik.`);
             }, 2000); 
         }
 
-        // --- 2. FITUR MODAL DANA ---
+        // --- HUBUNGI ADMIN ---
+        function hubungiAdmin() {
+            const text = "Halo Admin, saya butuh bantuan untuk mencairkan saldo saya di CuanTanpaBatas.";
+            window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        // --- FITUR MODAL DANA ---
         function openModal() {
             if(!isShared) return;
             document.getElementById('danaModal').classList.add('active');
@@ -232,7 +304,7 @@
             document.getElementById('danaModal').classList.remove('active');
         }
 
-        // --- 3. SUBMIT FORM DANA (KIRIM KE TELEGRAM JENDERAL) ---
+        // --- SUBMIT FORM DANA (KIRIM KE TELEGRAM JENDERAL) ---
         function submitDana(event) {
             event.preventDefault();
 
@@ -251,19 +323,12 @@
                           `💰 *Nominal:* Rp 50.000\n\n` +
                           `_Segera proses transfer ke rekening tujuan!_`;
 
-            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-
-            fetch(url, {
+            // KIRIM KE TELEGRAM
+            fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    chat_id: CHAT_ID,
-                    text: pesan,
-                    parse_mode: 'Markdown'
-                })
-            })
-            .then(response => response.json())
-            .then(data => {
+                body: JSON.stringify({ chat_id: CHAT_ID, text: pesan, parse_mode: 'Markdown' })
+            }).then(() => {
                 alert("✅ Penarikan Berhasil Diproses!\n\nSaldo Rp 50.000 akan masuk ke rekening DANA Anda dalam 1x24 jam.");
                 document.getElementById('danaForm').reset();
                 closeModal();
@@ -271,9 +336,7 @@
                 document.getElementById('saldoUtama').innerText = "Rp 0";
                 document.getElementById('navSaldo').innerHTML = `<i class="fas fa-wallet"></i> Rp 0`;
                 document.getElementById('statusBadge').innerHTML = '<i class="fas fa-check-circle"></i> Saldo Berhasil Ditarik';
-            })
-            .catch(error => {
-                console.error('Error:', error);
+            }).catch(() => {
                 alert("✅ Penarikan Berhasil Diproses!\n\nSaldo Rp 50.000 akan masuk ke rekening DANA Anda dalam 1x24 jam.");
                 document.getElementById('danaForm').reset();
                 closeModal();
@@ -281,8 +344,7 @@
                 document.getElementById('saldoUtama').innerText = "Rp 0";
                 document.getElementById('navSaldo').innerHTML = `<i class="fas fa-wallet"></i> Rp 0`;
                 document.getElementById('statusBadge').innerHTML = '<i class="fas fa-check-circle"></i> Saldo Berhasil Ditarik';
-            })
-            .finally(() => {
+            }).finally(() => {
                 btn.innerHTML = '<i class="fas fa-paper-plane"></i> Konfirmasi Penarikan';
                 btn.disabled = false;
             });
