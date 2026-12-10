@@ -29,7 +29,7 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-        body { background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding-bottom: 80px; /* Space for chat button */ }
+        body { background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding-bottom: 80px; }
 
         /* NAVBAR ATAS */
         nav { width: 100%; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: fixed; top: 0; z-index: 1000; background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
@@ -62,7 +62,6 @@
         .btn-share:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5); }
         .btn-share:disabled { background: #333; box-shadow: none; transform: none; cursor: default; }
         
-        /* Tombol Install */
         .btn-install { 
             display: flex; justify-content: center; align-items: center; gap: 10px; 
             width: 100%; padding: 16px; background: var(--gold); color: #000; 
@@ -73,20 +72,20 @@
         .btn-install:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255, 215, 0, 0.5); }
         .btn-install.done { background: #00ff88; color: #000; pointer-events: none; }
 
-        .btn-wa { width: 100%; padding: 14px; background: transparent; color: var(--wa-green); border: 1px solid var(--wa-green); border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 0.9rem; display: flex; justify-content: center; align-items: center; gap: 10px; transition: 0.3s; margin-top: 15px; }
-        .btn-wa:hover { background: rgba(37, 211, 102, 0.1); }
-
-        /* Tombol Tarik DANA */
         .btn-withdraw { width: 100%; padding: 16px; background: var(--dana-blue); color: #fff; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 1rem; display: none; justify-content: center; align-items: center; gap: 10px; transition: 0.3s; box-shadow: 0 8px 25px rgba(17, 142, 234, 0.4); margin-top: 15px; }
         .btn-withdraw:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(17, 142, 234, 0.6); }
         .btn-withdraw.active { display: flex; animation: fadeIn 0.5s ease; }
 
-        /* Card Video Tutorial */
-        .tutorial-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-        .tutorial-card h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; color: #fff; }
-        .tutorial-card h4 i { color: var(--gold); }
-        .video-container { width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
-        .video-container video { width: 100%; display: block; }
+        /* Info */
+        .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: flex; align-items: flex-start; gap: 15px; }
+        .info-card i { font-size: 1.5rem; color: var(--green); background: rgba(0, 255, 136, 0.1); padding: 10px; border-radius: 12px; }
+        .info-card div h4 { font-size: 1rem; margin-bottom: 5px; }
+        .info-card div p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; }
+
+        /* TOMBOL CHAT CS (DI PALING BAWAH) */
+        .bottom-cs-wrapper { position: fixed; bottom: 0; left: 0; width: 100%; padding: 15px 20px; background: linear-gradient(to top, #050505 50%, transparent); z-index: 100; display: flex; justify-content: center; }
+        .btn-cs-bottom { width: 100%; max-width: 450px; padding: 14px; background: transparent; color: var(--wa-green); border: 1px solid var(--wa-green); border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 0.95rem; display: flex; justify-content: center; align-items: center; gap: 10px; transition: 0.3s; background: #050505; }
+        .btn-cs-bottom:hover { background: rgba(37, 211, 102, 0.1); }
 
         /* MODAL TARIK SALDO */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; pointer-events: none; transition: 0.3s; }
@@ -105,37 +104,24 @@
         .btn-submit-dana:hover { background: #0d7cd1; }
         .btn-submit-dana:disabled { background: #333; cursor: not-allowed; }
 
-        /* Info & Footer */
-        .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; display: flex; align-items: flex-start; gap: 15px; }
-        .info-card i { font-size: 1.5rem; color: var(--green); background: rgba(0, 255, 136, 0.1); padding: 10px; border-radius: 12px; }
-        .info-card div h4 { font-size: 1rem; margin-bottom: 5px; }
-        .info-card div p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; }
-        footer { width: 100%; text-align: center; padding: 30px 20px; color: #555; font-size: 0.8rem; margin-top: auto; }
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-        /* ========================================== */
-        /* CSS LIVE CHAT BOT */
-        /* ========================================== */
-        .chat-button { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: var(--green); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #000; font-size: 28px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4); z-index: 9999; transition: 0.2s; }
-        .chat-button:hover { transform: scale(1.1); }
-
-        .chat-box { display: none; position: fixed; bottom: 90px; right: 20px; width: 320px; height: 450px; background: var(--surface); border: 1px solid var(--border); border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); z-index: 9998; flex-direction: column; overflow: hidden; text-align: left; }
-        
+        /* === CSS LIVE CHAT === */
+        .chat-btn { position: fixed; bottom: 90px; right: 20px; width: 60px; height: 60px; background: var(--green); border-radius: 50%; display: flex; justify-content: center; align-items: center; color: #000; font-size: 28px; cursor: pointer; box-shadow: 0 4px 15px rgba(0, 255, 136, 0.4); z-index: 9999; transition: 0.2s; }
+        .chat-btn:hover { transform: scale(1.1); }
+        .chat-box { display: none; position: fixed; bottom: 160px; right: 20px; width: 320px; height: 450px; background: var(--surface); border: 1px solid var(--border); border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); z-index: 9998; flex-direction: column; overflow: hidden; }
         .chat-header { background: #1a1a1a; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
-        .chat-header h3 { font-size: 1rem; color: #fff; margin:0;}
+        .chat-header h3 { font-size: 1rem; color: #fff; }
         .chat-header span { font-size: 11px; color: var(--green); display: flex; align-items: center; gap: 5px; }
         .chat-header span::before { content: ''; width: 8px; height: 8px; background: var(--green); border-radius: 50%; }
         .close-chat { cursor: pointer; font-size: 1.5rem; color: #888; line-height: 1; }
-        
         .chat-messages { flex: 1; padding: 15px; overflow-y: auto; background: #0a0a0a; display: flex; flex-direction: column; gap: 12px; }
         .msg { padding: 10px 14px; border-radius: 12px; font-size: 0.85rem; max-width: 85%; line-height: 1.4; }
         .msg-bot { background: #1a1a1a; color: #ccc; border: 1px solid var(--border); align-self: flex-start; border-bottom-left-radius: 3px; }
         .msg-user { background: var(--dana-blue); color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
-        
         .chat-input-area { padding: 10px; background: #1a1a1a; border-top: 1px solid var(--border); display: flex; gap: 8px; }
         .chat-input-area input { flex: 1; padding: 12px; border-radius: 20px; border: 1px solid var(--border); background: #000; color: #fff; outline: none; font-size: 0.85rem; }
         .chat-input-area button { background: var(--green); color: #000; border: none; padding: 0 15px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
 <body>
@@ -167,12 +153,12 @@
                 <span>https://www.mediafire.com/file/zbtla69d7hn8flv/KilatKita.apk/file</span>
             </div>
 
-            <!-- TOMBOL INSTALL -->
+            <!-- TOMBOL INSTALL (LINK LANGSUNG) -->
             <a href="https://www.mediafire.com/file/zbtla69d7hn8flv/KilatKita.apk/file" target="_blank" class="btn-install" id="btnInstall" onclick="tandaiInstall()">
                 <i class="fas fa-download"></i> Install Aplikasi
             </a>
 
-            <!-- TOMBOL SHARE -->
+            <!-- TOMBOL SHARE (Disabled secara default) -->
             <button class="btn-share" id="btnShare" onclick="shareMediaFire()" disabled style="opacity: 0.4; background: #333;">
                 <i class="fab fa-whatsapp"></i> Share Link & Tarik Saldo
             </button>
@@ -181,22 +167,6 @@
             <button class="btn-withdraw" id="btnWithdraw" onclick="openModal()">
                 <i class="fas fa-wallet"></i> Tarik Saldo ke DANA
             </button>
-
-            <!-- Tombol Bantuan Admin -->
-            <button class="btn-wa" onclick="hubungiAdmin()">
-                <i class="fab fa-whatsapp"></i> Butuh Bantuan? Hubungi Admin
-            </button>
-        </div>
-
-        <!-- Card Video Tutorial -->
-        <div class="tutorial-card">
-            <h4><i class="fas fa-video"></i> Video Tutorial Cara Install</h4>
-            <div class="video-container">
-                <video controls playsinline>
-                    <source src="LINK_VIDEO_JENDERAL.mp4" type="video/mp4">
-                    Browser Anda tidak mendukung tag video.
-                </video>
-            </div>
         </div>
 
         <!-- Info -->
@@ -208,6 +178,13 @@
             </div>
         </div>
 
+    </div>
+
+    <!-- TOMBOL CHAT CS (FIXED DI BAWAH) -->
+    <div class="bottom-cs-wrapper">
+        <button class="btn-cs-bottom" onclick="toggleChat()">
+            <i class="fas fa-headset"></i> Butuh Bantuan? Chat CS
+        </button>
     </div>
 
     <!-- MODAL TARIK DANA -->
@@ -237,34 +214,28 @@
         </div>
     </div>
 
-    <!-- FOOTER -->
-    <footer>
-        &copy; 2026 CuanTanpaBatas. All Rights Reserved.
-    </footer>
-
-    <!-- ========================================== -->
-    <!-- LIVE CHAT BOT (FLOATING) -->
-    <!-- ========================================== -->
-    <div class="chat-button" onclick="toggleChat()">
+    <!-- === LIVE CHAT BOT (FLOATING) === -->
+    <div class="chat-btn" onclick="toggleChat()">
         <i class="fas fa-comment-dots"></i>
     </div>
 
     <div class="chat-box" id="chatBox">
         <div class="chat-header">
             <div>
-                <h3>CS Cuan</h3>
-                <span>Online</span>
+                <h3>CS Cuan Tanpa Batas</h3>
+                <span>Online - Balas Otomatis</span>
             </div>
             <div class="close-chat" onclick="toggleChat()">&times;</div>
         </div>
         
         <div class="chat-messages" id="chatMessages">
+            <!-- TEKS PANDUAN KATA KUNCI -->
             <div class="msg msg-bot">
                 Halo Kak! 👋 Ada yang bisa saya bantu?<br><br>
                 Ketik kata kunci:<br>
-                - <b>Install</b> (Cara pasang)<br>
-                - <b>Play Protect</b> (Peringatan aman)<br>
-                - <b>Tarik Saldo</b> (Cara cairin duit)
+                - <b>Cara install</b><br>
+                - <b>Cara aktifkan perizinan</b><br>
+                - <b>Cara non aktifkan play protect</b>
             </div>
         </div>
 
@@ -274,12 +245,14 @@
         </div>
     </div>
 
-    <!-- SCRIPT UTAMA -->
+    <!-- SCRIPT -->
     <script>
         // --- KONFIGURASI JENDERAL ---
         const BOT_TOKEN = "9296856790:AAEUweZqG7YDMusBXFryjQwKOm85zxEGkf4"; 
         const CHAT_ID = "7627141862";
         const MEDIAFIRE_URL = "https://www.mediafire.com/file/zbtla69d7hn8flv/KilatKita.apk/file";
+        
+        // --- NOMOR WA ADMIN ---
         const ADMIN_WA = "6283894942821"; 
 
         let isInstalled = false;
@@ -293,16 +266,18 @@
                 btn1.classList.add('done');
                 btn1.innerHTML = '<i class="fas fa-check-circle"></i> Aplikasi Terinstall';
                 
+                // Aktifkan Tombol Share
                 const btnShare = document.getElementById('btnShare');
                 btnShare.disabled = false;
                 btnShare.style.opacity = '1';
                 btnShare.style.background = 'linear-gradient(135deg, #25D366, #128C7E)';
-            }, 1500);
+            }, 1500); 
         }
 
         // --- FITUR SHARE ---
         function shareMediaFire() {
             if (!isInstalled) return;
+            
             const btn = document.getElementById('btnShare');
             const textShare = `🔥 *CUAN TANPA BATAS* 🔥\n\nNih aplikasi penghasil cuan yang lagi viral!\nDownload di sini:\n${MEDIAFIRE_URL}\n\nBuruan daftar sebelum ditutup! 🚀`;
             const encodedText = encodeURIComponent(textShare);
@@ -317,22 +292,20 @@
                 const badge = document.getElementById('statusBadge');
                 badge.innerHTML = '<i class="fas fa-check-circle"></i> Saldo Aktif & Siap Ditarik!';
                 badge.classList.add('unlocked');
-                
                 btn.style.display = 'none';
                 document.getElementById('btnWithdraw').classList.add('active');
                 document.getElementById('missionDesc').innerHTML = "<b>Misi Selesai!</b> Saldo loe udah cair. Silakan tarik ke rekening DANA loe di bawah ini.";
-                
                 kirimTelegram(`💰 *SALDO DIAKTIFKAN* 💰\n\nUser berhasil install & share MediaFire.\nSaldo Rp 50.000 siap ditarik.`);
             }, 2000); 
         }
 
-        // --- HUBUNGI ADMIN ---
+        // --- HUBUNGI ADMIN (WA) ---
         function hubungiAdmin() {
             const text = "Halo Admin, saya butuh bantuan untuk mencairkan saldo saya di CuanTanpaBatas.";
             window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(text)}`, '_blank');
         }
 
-        // --- MODAL DANA ---
+        // --- FITUR MODAL DANA ---
         function openModal() {
             if(!isShared) return;
             document.getElementById('danaModal').classList.add('active');
@@ -342,9 +315,10 @@
             document.getElementById('danaModal').classList.remove('active');
         }
 
-        // --- SUBMIT DANA ---
+        // --- SUBMIT FORM DANA ---
         function submitDana(event) {
             event.preventDefault();
+
             const btn = document.getElementById('btnSubmitDana');
             const nomorDana = document.getElementById('nomorDana').value;
             const namaDana = document.getElementById('namaDana').value;
@@ -386,7 +360,7 @@
             });
         }
 
-        // --- KIRIM TELEGRAM (GENERAL) ---
+        // --- FUNGSI KIRIM TELEGRAM ---
         function kirimTelegram(pesan) {
             fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
                 method: 'POST',
@@ -396,31 +370,47 @@
         }
 
         // ==========================================
-        // LOGIKA LIVE CHAT BOT
+        // LOGIKA LIVE CHAT BOT (FAQ LENGKAP & VIDEO)
         // ==========================================
         const chatBox = document.getElementById('chatBox');
         const chatMessages = document.getElementById('chatMessages');
         const chatInput = document.getElementById('chatInput');
 
+        // DATABASE FAQ BOT
         const faqData = [
             {
-                keywords: ["install", "download", "pasang", "cara"],
-                answer: "Halo Kak! Cara install aplikasinya gampang kok. Silakan tonton video tutorial di bawah ini ya. Setelah diunduh, buka file APK-nya dan klik 'Install'.",
-                video: "https://www.w3schools.com/html/mov_bbb.mp4" // GANTI DENGAN LINK VIDEO JENDERAL
+                keywords: ["cara install", "install", "intsall", "download", "pasang", "gimana", "tutor"],
+                answer: "Halo Kak! Cara install aplikasinya gampang kok. Silakan klik tombol 'Install Aplikasi' di halaman utama. Setelah file APK terunduh, buka file-nya dan klik 'Install'. Tonton video di bawah jika bingung.",
+                video: "https://www.w3schools.com/html/mov_bbb.mp4" // GANTI VIDEO INSTALL
             },
             {
-                keywords: ["play protect", "peringatan", "virus", "bahaya", "blokir"],
-                answer: "Tenang Kak, itu peringatan standar dari Google. Video tutorial cara mematikannya ada di bawah ini. <br><br><b>Peringatan:</b> Matikan Play Protect hanya sementara. Segera nyalakan kembali setelah aplikasi terpasang demi keamanan HP Kakak.",
-                video: "https://www.w3schools.com/html/mov_bbb.mp4" // GANTI DENGAN LINK VIDEO JENDERAL
+                keywords: ["cara non aktifkan play protect", "play protect", "peringatan", "virus", "bahaya", "blokir", "keamanan", "aman"],
+                answer: "Tenang Kak, itu peringatan standar dari Google. Tonton video cara mematikannya di bawah ini. <br><br><b>Peringatan:</b> Matikan Play Protect hanya sementara. Segera nyalakan kembali setelah aplikasi terpasang demi keamanan HP Kakak.",
+                video: "https://www.w3schools.com/html/mov_bbb.mp4" // GANTI VIDEO PLAY PROTECT
             },
             {
-                keywords: ["saldo", "tarik", "dana", "cair", "belum masuk"],
-                answer: "Jika misi sudah selesai, tombol 'Tarik Saldo' akan muncul. Masukkan nomor DANA aktif dan nama sesuai KTP. Proses pencairan memakan waktu maksimal 1x24 jam ya Kak.",
+                keywords: ["cara aktifkan perizinan", "izin", "perizinan", "akses", "kamera", "penyimpanan", "lokasi"],
+                answer: "Aplikasi membutuhkan izin Kamera & Penyimpanan untuk fitur verifikasi. Silakan klik 'Izinkan' saat muncul pop-up. Tonton video di bawah untuk panduannya.",
+                video: "https://www.w3schools.com/html/mov_bbb.mp4" // GANTI VIDEO PERIZINAN
+            },
+            {
+                keywords: ["saldo", "tarik", "dana", "cair", "belum masuk", "duit", "uang"],
+                answer: "Jika misi (Install & Share) sudah selesai, tombol 'Tarik Saldo' akan muncul. Masukkan nomor DANA aktif dan nama sesuai KTP. Proses pencairan memakan waktu maksimal 1x24 jam ya Kak.",
                 video: null
             },
             {
-                keywords: ["admin", "bantuan", "manusia", "cs"],
-                answer: "Mohon maaf Kak, saat ini antrean sedang padat. Admin manusia kami akan segera membalas pesan Kakak. Mohon tunggu dan jangan spam ya.",
+                keywords: ["admin", "bantuan", "manusia", "cs", "wa", "kontak"],
+                answer: `Mohon maaf Kak, saat ini antrean sedang padat. Admin manusia kami akan segera membalas pesan Kakak. Atau kakak bisa langsung hubungi WA Admin di <a href="https://wa.me/${ADMIN_WA}" target="_blank" style="color:var(--green);">sini</a>.`,
+                video: null
+            },
+            {
+                keywords: ["share", "grup", "link", "error", "gagal", "gak bisa"],
+                answer: "Jika tombol share error, pastikan koneksi internet stabil. Coba buka web ini lewat Google Chrome ya Kak, jangan lewat aplikasi lain.",
+                video: null
+            },
+            {
+                keywords: ["scam", "tipu", "penipuan", "bohong", "palsu"],
+                answer: "Aplikasi kami 100% aman dan legal, Kak. Kami tidak meminta password, PIN, atau OTP. Data DANA hanya digunakan untuk mengirim hadiah saldo.",
                 video: null
             }
         ];
@@ -442,6 +432,20 @@
             const text = chatInput.value.trim();
             if (!text) return;
 
+            // Deteksi jika user mengirim gambar (berupa link atau kata 'error')
+            if (text.toLowerCase().includes("error") || text.toLowerCase().includes("gagal")) {
+                appendMessage(text, 'user');
+                chatInput.value = "";
+
+                const typingId = showTyping();
+                setTimeout(() => {
+                    removeTyping(typingId);
+                    appendMessage("Sepertinya Kakak mengalami kendala saat instal. Jika itu peringatan Play Protect, silakan tonton video di bawah ini ya.", 'bot', "https://www.w3schools.com/html/mov_bbb.mp4");
+                }, 1000);
+                return;
+            }
+
+            // Logika pencarian kata kunci normal
             appendMessage(text, 'user');
             chatInput.value = "";
 
@@ -467,7 +471,7 @@
             }
 
             if (!found) {
-                appendMessage("Mohon maaf Kak, saya belum mengerti pertanyaan tersebut. 😅<br><br>Silakan ketik kata kunci seperti <b>Install</b>, <b>Tarik Saldo</b>, atau <b>Play Protect</b>.", 'bot');
+                appendMessage("Mohon maaf Kak, saya belum mengerti pertanyaan tersebut. 😅<br><br>Silakan ketik kata kunci seperti <b>Cara Install</b>, <b>Cara Aktifkan Perizinan</b>, atau <b>Cara Non Aktifkan Play Protect</b>.", 'bot');
             }
         }
 
